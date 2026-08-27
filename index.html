@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcadia Speciality Coffee House | Katpadi, Vellore</title>
+  <meta name="description" content="Arcadia Speciality Coffee House near VIT Katpadi, Vellore. Rated 4.7★. A cinematic scroll-driven coffee film experience.">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- GSAP & Lenis Smooth Scroll CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Application Script -->
+  <script src="./script.js" defer></script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Arcadia Speciality Coffee House",
+    "image": "https://www.scrolltide.co/logo.png",
+    "@id": "https://arcadiacoffee.in/#cafe",
+    "url": "https://arcadiacoffee.in",
+    "telephone": "+918248539578",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 152, Rajaram Building, Chennai Salai, near VIT, Old Katpadi, Bharathi Nagar",
+      "addressLocality": "Katpadi, Vellore",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "632014",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "22:00"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "31"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Loader Screen -->
+  <div class="loader-screen" id="loaderScreen">
+    <svg class="arcadia-logo-svg loader-logo" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 50 8 C 22 8, 12 32, 12 62.5 C 12 93, 22 117, 50 117 C 78 117, 88 93, 88 62.5 C 88 32, 78 8, 50 8 Z" stroke="var(--caramel)" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 12"></path>
+      <ellipse cx="50" cy="34" rx="7.5" ry="11" fill="var(--caramel)"></ellipse>
+      <path d="M 50 25 Q 46 34 50 43" stroke="var(--espresso)" stroke-width="2" fill="none"></path>
+      <path d="M 50 18 L 50 14 M 50 50 L 50 54 M 35 34 L 30 34 M 65 34 L 70 34 M 39 23 L 35 19 M 61 45 L 65 49 M 61 23 L 65 19 M 39 45 L 35 49" stroke="var(--caramel)" stroke-width="2.2" stroke-linecap="round"></path>
+      <path d="M 14 68 Q 32 56 50 68 Q 68 80 86 66" stroke="var(--caramel)" stroke-width="2.5" fill="none"></path>
+      <path d="M 15 80 Q 38 72 54 84 Q 70 93 85 84" stroke="var(--caramel)" stroke-width="2.2" fill="none"></path>
+      <path d="M 18 92 Q 42 86 58 95 T 82 92" stroke="var(--caramel)" stroke-width="1.8" fill="none"></path>
+      <path d="M 72 82 Q 74 71 76 66" stroke="var(--caramel)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+      <path d="M 76 66 Q 70 62 64 64 M 76 66 Q 78 59 84 61 M 76 66 Q 71 58 66 56 M 76 66 Q 82 64 86 69" stroke="var(--caramel)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+    </svg>
+    <div class="loader-brand">Arcadia</div>
+    <div class="loader-sub">SPECIALITY COFFEE</div>
+    <div class="loader-progress-bar">
+      <div class="loader-progress-fill" id="loaderProgressFill"></div>
+    </div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+
+  <!-- Film Grain SVG & Radial Vignette Overlays -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="#hero" class="nav-brand" aria-label="Arcadia Home">
+      <svg class="arcadia-logo-svg" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 8 C 22 8, 12 32, 12 62.5 C 12 93, 22 117, 50 117 C 78 117, 88 93, 88 62.5 C 88 32, 78 8, 50 8 Z" stroke="var(--caramel)" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 12"></path>
+        <ellipse cx="50" cy="34" rx="7.5" ry="11" fill="var(--caramel)"></ellipse>
+        <path d="M 50 25 Q 46 34 50 43" stroke="var(--espresso)" stroke-width="2" fill="none"></path>
+        <path d="M 50 18 L 50 14 M 50 50 L 50 54 M 35 34 L 30 34 M 65 34 L 70 34 M 39 23 L 35 19 M 61 45 L 65 49 M 61 23 L 65 19 M 39 45 L 35 49" stroke="var(--caramel)" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M 14 68 Q 32 56 50 68 Q 68 80 86 66" stroke="var(--caramel)" stroke-width="2.5" fill="none"></path>
+        <path d="M 15 80 Q 38 72 54 84 Q 70 93 85 84" stroke="var(--caramel)" stroke-width="2.2" fill="none"></path>
+        <path d="M 18 92 Q 42 86 58 95 T 82 92" stroke="var(--caramel)" stroke-width="1.8" fill="none"></path>
+        <path d="M 72 82 Q 74 71 76 66" stroke="var(--caramel)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+        <path d="M 76 66 Q 70 62 64 64 M 76 66 Q 78 59 84 61 M 76 66 Q 71 58 66 56 M 76 66 Q 82 64 86 69" stroke="var(--caramel)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+      </svg>
+      <div class="arcadia-brand-text">
+        <span class="arcadia-title">Arcadia</span>
+        <span class="arcadia-sub">SPECIALITY COFFEE</span>
+      </div>
+    </a>
+    <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Open Navigation Menu">Menu</button>
+  </header>
+
+  <!-- Section 1: Editorial 2-Column Fullscreen Navigation Overlay -->
+  <div class="menu-overlay" id="menuOverlay" aria-modal="true" role="dialog">
+    <div class="menu-watermark" aria-hidden="true">ARCADIA</div>
+    <button class="menu-close-btn" id="menuCloseBtn" aria-label="Close Navigation Menu">✕</button>
+
+    <div class="menu-content-grid">
+      <!-- Left Column -->
+      <div class="menu-left-brand">
+        <div class="menu-brand-header">
+          <svg class="arcadia-logo-svg menu-logo" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 8 C 22 8, 12 32, 12 62.5 C 12 93, 22 117, 50 117 C 78 117, 88 93, 88 62.5 C 88 32, 78 8, 50 8 Z" stroke="var(--caramel)" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 12"></path>
+            <ellipse cx="50" cy="34" rx="7.5" ry="11" fill="var(--caramel)"></ellipse>
+            <path d="M 50 25 Q 46 34 50 43" stroke="var(--espresso)" stroke-width="2" fill="none"></path>
+            <path d="M 50 18 L 50 14 M 50 50 L 50 54 M 35 34 L 30 34 M 65 34 L 70 34 M 39 23 L 35 19 M 61 45 L 65 49 M 61 23 L 65 19 M 39 45 L 35 49" stroke="var(--caramel)" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M 14 68 Q 32 56 50 68 Q 68 80 86 66" stroke="var(--caramel)" stroke-width="2.5" fill="none"></path>
+            <path d="M 15 80 Q 38 72 54 84 Q 70 93 85 84" stroke="var(--caramel)" stroke-width="2.2" fill="none"></path>
+            <path d="M 18 92 Q 42 86 58 95 T 82 92" stroke="var(--caramel)" stroke-width="1.8" fill="none"></path>
+            <path d="M 72 82 Q 74 71 76 66" stroke="var(--caramel)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+            <path d="M 76 66 Q 70 62 64 64 M 76 66 Q 78 59 84 61 M 76 66 Q 71 58 66 56 M 76 66 Q 82 64 86 69" stroke="var(--caramel)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </svg>
+          <h2 class="menu-brand-title">Arcadia<br>Speciality<br>Coffee House</h2>
+        </div>
+        <p class="menu-brand-desc">A slower way to drink coffee.</p>
+
+        <!-- Dynamic Live Hover Image Preview -->
+        <div class="menu-preview-box" id="menuPreviewBox">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80" alt="Chapter Preview" class="menu-preview-img active" id="menuPreviewImg">
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <ul class="menu-nav-list">
+        <li class="menu-nav-item">
+          <a href="#hero" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">01</span> The Arrival
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#pour" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">02</span> The First Pour
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#house" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">03</span> The House
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#menu" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">04</span> The Menu
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#vibe" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1518832553480-cd0e625ed3e6?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">05</span> Your Moment
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#reviews" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">06</span> People of Arcadia
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#visit" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">07</span> Come Find Us
+          </a>
+        </li>
+        <li class="menu-nav-item">
+          <a href="#cta" class="menu-nav-link" data-preview="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80">
+            <span style="color: var(--caramel); font-size: 0.95rem;">08</span> Find Your Cup
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter Indicator -->
+  <div class="chapter-indicator" aria-label="Current Chapter Indicator">
+    <span id="chapterNum">01</span>
+    <div class="chapter-line"></div>
+    <span>08</span>
+  </div>
+
+  <main>
+    <!-- Section 2: Chapter 01 — The Arrival (Hero) -->
+    <section class="section-hero" id="hero">
+      <div class="hero-bg-wrapper">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1920&q=80" alt="Arcadia Coffee Background" class="hero-bg-img" id="heroBgImg">
+        <div class="hero-overlay-shade"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-emblem-wrap">
+          <svg class="arcadia-logo-svg hero-logo" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 8 C 22 8, 12 32, 12 62.5 C 12 93, 22 117, 50 117 C 78 117, 88 93, 88 62.5 C 88 32, 78 8, 50 8 Z" stroke="var(--caramel)" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 12"></path>
+            <ellipse cx="50" cy="34" rx="7.5" ry="11" fill="var(--caramel)"></ellipse>
+            <path d="M 50 25 Q 46 34 50 43" stroke="var(--espresso)" stroke-width="2" fill="none"></path>
+            <path d="M 50 18 L 50 14 M 50 50 L 50 54 M 35 34 L 30 34 M 65 34 L 70 34 M 39 23 L 35 19 M 61 45 L 65 49 M 61 23 L 65 19 M 39 45 L 35 49" stroke="var(--caramel)" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M 14 68 Q 32 56 50 68 Q 68 80 86 66" stroke="var(--caramel)" stroke-width="2.5" fill="none"></path>
+            <path d="M 15 80 Q 38 72 54 84 Q 70 93 85 84" stroke="var(--caramel)" stroke-width="2.2" fill="none"></path>
+            <path d="M 18 92 Q 42 86 58 95 T 82 92" stroke="var(--caramel)" stroke-width="1.8" fill="none"></path>
+            <path d="M 72 82 Q 74 71 76 66" stroke="var(--caramel)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+            <path d="M 76 66 Q 70 62 64 64 M 76 66 Q 78 59 84 61 M 76 66 Q 71 58 66 56 M 76 66 Q 82 64 86 69" stroke="var(--caramel)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </svg>
+        </div>
+        <span class="chapter-tag" id="heroTag">01 — The Arrival</span>
+        <h1 class="hero-title" id="heroTitle">
+          Arcadia<br>Speciality<br>Coffee House
+        </h1>
+        <p class="hero-subtitle" id="heroSub">
+          A slower way to drink coffee.
+        </p>
+
+        <div class="hero-scroll-cue" id="heroCue">
+          <span>Scroll to experience</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 & 4: Chapter 02 — The First Pour (GSAP Pinned Photographic Sequence) -->
+    <section class="section-pour" id="pour">
+      <div class="pour-sticky-viewport">
+        <!-- Photographic Image Stack -->
+        <div class="pour-img-stack">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1920&q=80" alt="Roasted Coffee Beans" class="pour-img-layer active" id="pourImg1">
+          <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=1920&q=80" alt="Grinding Coffee" class="pour-img-layer" id="pourImg2">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1920&q=80" alt="Espresso Machine" class="pour-img-layer" id="pourImg3">
+          <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=1920&q=80" alt="Espresso Extraction Stream" class="pour-img-layer" id="pourImg4">
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=1920&q=80" alt="Velvety Milk Pour" class="pour-img-layer" id="pourImg5">
+          <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=1920&q=80" alt="Artisan Latte Art" class="pour-img-layer" id="pourImg6">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80" alt="Finished Steaming Cup" class="pour-img-layer" id="pourImg7">
+        </div>
+
+        <!-- Stage Cards -->
+        <div class="pour-stage-card active" id="stageCard1">
+          <div class="stage-num">01</div>
+          <h3 class="stage-heading">The Bean</h3>
+          <p class="stage-text">"Everything begins here." Sourced estate beans, hand-selected and carefully roasted.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard2">
+          <div class="stage-num">02</div>
+          <h3 class="stage-heading">The Grind</h3>
+          <p class="stage-text">"Freshly ground. Immediately alive." Precision grinding right in front of you.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard3">
+          <div class="stage-num">03</div>
+          <h3 class="stage-heading">The Extraction</h3>
+          <p class="stage-text">"Pressure. Heat. Precision." 9-bar extraction releasing rich hazelnut crema.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard4">
+          <div class="stage-num">04</div>
+          <h3 class="stage-heading">The Stream</h3>
+          <p class="stage-text">"Twenty-five seconds." Controlled liquid gold flow filling custom ceramic cups.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard5">
+          <div class="stage-num">05</div>
+          <h3 class="stage-heading">The Pour</h3>
+          <p class="stage-text">"Texture becomes ritual." Steamed velvety micro-foam folded into artisan latte art.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard6">
+          <div class="stage-num">06</div>
+          <h3 class="stage-heading">The Art</h3>
+          <p class="stage-text">"Every cup has its own shape." Intricate rosette latte art formed with precision.</p>
+        </div>
+
+        <div class="pour-stage-card" id="stageCard7">
+          <div class="stage-num">07</div>
+          <h3 class="stage-heading">The Cup</h3>
+          <p class="stage-text">"Ready when you are." Welcome to your specialty coffee moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Chapter 03 — The House (Asymmetric Editorial) -->
+    <section class="section-house" id="house">
+      <div class="house-container">
+        <!-- Asymmetric Double Photo Frame -->
+        <div class="house-asymmetric-photos" id="housePhotos">
+          <div class="house-main-frame">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" alt="Arcadia Coffee House Interior" class="house-img">
+          </div>
+          <div class="house-sub-frame">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Cozy Seating Corner" class="house-img">
+          </div>
+        </div>
+
+        <div>
+          <span class="chapter-tag" style="color: var(--caramel);">03 — The House</span>
+          <h2 class="house-title">
+            Coffee, Conversation & a Slower Pace.
+          </h2>
+          <p class="house-desc">
+            Located on Chennai Salai near the VIT Campus in Old Katpadi, Arcadia is a place to slow down. Fresh specialty coffee prepared right in front of you in an unhurried, welcoming space.
+          </p>
+
+          <div class="house-rating-badge" id="ratingBadge">
+            <span class="chapter-tag" style="margin-bottom: 0.3rem;">GOOGLE RATING</span>
+            <div class="rating-num">4.7</div>
+            <div class="rating-stars">★★★★★</div>
+            <p style="color: var(--muted-text); font-size: 0.95rem;">Based on 31 Verified Guest Reviews</p>
+            <p style="color: var(--light-caramel); font-size: 0.9rem; font-weight: 700; margin-top: 0.8rem;">Moderate Pricing (₹₹)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9 & 10: Chapter 04 — The Menu -->
+    <section class="section-menu" id="menu">
+      <div class="menu-header">
+        <div>
+          <span class="chapter-tag">04 — The Menu</span>
+          <h2 class="menu-title">Editorial Selection</h2>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+          <button class="tab-btn active" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button class="tab-btn" data-cat="signature" role="tab" aria-selected="false">Signature</button>
+          <button class="tab-btn" data-cat="espresso" role="tab" aria-selected="false">Espresso</button>
+          <button class="tab-btn" data-cat="cold" role="tab" aria-selected="false">Cold</button>
+          <button class="tab-btn" data-cat="pastries" role="tab" aria-selected="false">Pastries</button>
+        </div>
+      </div>
+
+      <div class="editorial-menu-grid" id="menuGrid">
+        <!-- 01 -->
+        <div class="editorial-card" data-cat="cold">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Arcadia Cold Latte" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">01</span>
+              <div class="card-head">
+                <h3 class="card-name">Arcadia Cold Latte</h3>
+                <span class="card-price">₹180</span>
+              </div>
+              <p class="card-text">Cold espresso over silky chilled milk. Recommended for a slow afternoon.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="editorial-card" data-cat="espresso">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Impressive Cappuccino" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">02</span>
+              <div class="card-head">
+                <h3 class="card-name">Impressive Cappuccino</h3>
+                <span class="card-price">₹160</span>
+              </div>
+              <p class="card-text">Double espresso shot with velvety micro-foam and cocoa dusting.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="editorial-card" data-cat="signature">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Single Origin Pour-Over" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">03</span>
+              <div class="card-head">
+                <h3 class="card-name">Single Origin Pour-Over</h3>
+                <span class="card-price">₹200</span>
+              </div>
+              <p class="card-text">V60 manual filter brew highlighting floral notes and caramel sweetness.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 -->
+        <div class="editorial-card" data-cat="cold">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" alt="18-Hr Cold Brew" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">04</span>
+              <div class="card-head">
+                <h3 class="card-name">18-Hr Cold Brew</h3>
+                <span class="card-price">₹170</span>
+              </div>
+              <p class="card-text">Steeped overnight for maximum smoothness and zero bitterness.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="editorial-card" data-cat="signature">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Belgian Iced Mocha" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">05</span>
+              <div class="card-head">
+                <h3 class="card-name">Belgian Iced Mocha</h3>
+                <span class="card-price">₹190</span>
+              </div>
+              <p class="card-text">Belgian dark chocolate ganache melted into espresso shots over ice.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 -->
+        <div class="editorial-card" data-cat="pastries">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Butter Croissant" class="card-img">
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-num">06</span>
+              <div class="card-head">
+                <h3 class="card-name">Butter Croissant</h3>
+                <span class="card-price">₹140</span>
+              </div>
+              <p class="card-text">Freshly baked golden butter croissant — ideal pairing for your morning brew.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Chapter 05 — Your Moment -->
+    <section class="section-vibe" id="vibe">
+      <div class="vibe-wrapper">
+        <span class="chapter-tag">05 — Your Moment</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.05;">
+          What Kind of Moment Is This?
+        </h2>
+
+        <div class="vibe-grid">
+          <div class="vibe-card-panel active" data-vibe="slow">
+            <img src="https://images.unsplash.com/photo-1518832553480-cd0e625ed3e6?auto=format&fit=crop&w=800&q=80" alt="Slow Morning" class="vibe-panel-img">
+            <div class="vibe-panel-content">
+              <div class="vibe-panel-title">Slow Morning</div>
+            </div>
+          </div>
+
+          <div class="vibe-card-panel" data-vibe="rushed">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" alt="Rushed Afternoon" class="vibe-panel-img">
+            <div class="vibe-panel-content">
+              <div class="vibe-panel-title">Rushed Afternoon</div>
+            </div>
+          </div>
+
+          <div class="vibe-card-panel" data-vibe="laptop">
+            <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=800&q=80" alt="Study & Laptop" class="vibe-panel-img">
+            <div class="vibe-panel-content">
+              <div class="vibe-panel-title">Study & Laptop</div>
+            </div>
+          </div>
+
+          <div class="vibe-card-panel" data-vibe="friends">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" alt="Evening Friends" class="vibe-panel-img">
+            <div class="vibe-panel-content">
+              <div class="vibe-panel-title">Evening Friends</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Match Results -->
+        <div class="vibe-match-card active" id="match-slow">
+          <h4 style="color: var(--light-caramel); font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.4rem;">
+            Your Arcadia Match: Pour-Over / Cappuccino + Croissant
+          </h4>
+          <p style="color: var(--muted-text);">"Ideal for a slow morning." Sit back, watch the barista prepare your coffee live, and enjoy a quiet start.</p>
+        </div>
+
+        <div class="vibe-match-card" id="match-rushed">
+          <h4 style="color: var(--light-caramel); font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.4rem;">
+            Your Arcadia Match: Arcadia Cold Latte
+          </h4>
+          <p style="color: var(--muted-text);">Quickly prepared right in front of you. Smooth, cold caffeine to power through your afternoon.</p>
+        </div>
+
+        <div class="vibe-match-card" id="match-friends">
+          <h4 style="color: var(--light-caramel); font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.4rem;">
+            Your Arcadia Match: Iced Mochas & Card Games
+          </h4>
+          <p style="color: var(--muted-text);">"The best place to hang out and chill." Grab a table, play cards, and enjoy an evening with friends.</p>
+        </div>
+
+        <div class="vibe-match-card" id="match-laptop">
+          <h4 style="color: var(--light-caramel); font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.4rem;">
+            Your Arcadia Match: Single Origin Pour-Over
+          </h4>
+          <p style="color: var(--muted-text);">"Go-to spot for coffee and working on a laptop." Comfortable seating and welcoming staff near VIT.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: Chapter 06 — People of Arcadia (Giant Editorial Quotes) -->
+    <section class="section-reviews" id="reviews">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1600&q=80" alt="Cafe Background" class="reviews-bg-photo">
+
+      <div style="position: relative; z-index: 10;">
+        <span class="chapter-tag">06 — People of Arcadia</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; letter-spacing: -0.03em;">
+          What People Say
+        </h2>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <p class="review-quote">"Reviewers describe the cappuccino as impressive with friendly, welcoming staff, calling it a perfect hangout spot for friends."</p>
+            <div class="review-meta">★ 5.0 — VERIFIED GUEST REVIEW</div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">"One regular says it's the best place to hang out and chill, praising the coffee and calling it ideal for a slow morning, a rushed afternoon, or an evening with friends."</p>
+            <div class="review-meta">★ 5.0 — REGULAR CUSTOMER</div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">"Another reviewer noted the coffee is made fresh and prepared right in front of customers, with a good range of choices for Vellore, especially recommending the cold latte."</p>
+            <div class="review-meta">★ 5.0 — COFFEE ENTHUSIAST</div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">"A visitor called it their go-to spot for coffee and a chill atmosphere — good for hanging out, playing cards, or working on a laptop."</p>
+            <div class="review-meta">★ 5.0 — STUDENT VISITOR</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13: Chapter 07 — Come Find Us -->
+    <section class="section-visit" id="visit">
+      <span class="chapter-tag">07 — The Location</span>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; letter-spacing: -0.03em;">
+        Come Find Us
+      </h2>
+
+      <div class="visit-card-grid">
+        <div class="visit-info-box">
+          <div class="visit-row">
+            <div class="visit-icon">
+              <svg class="visit-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="visit-text">
+              <h4>Address</h4>
+              <p>No. 152, Rajaram Building, Chennai Salai, near VIT, Old Katpadi, Bharathi Nagar, Katpadi, Vellore, Tamil Nadu 632014</p>
+              <button onclick="copyAddress()" class="btn-copy-addr">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="visit-row">
+            <div class="visit-icon">
+              <svg class="visit-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div class="visit-text">
+              <h4>Phone</h4>
+              <p><a href="tel:+918248539578" style="color: var(--light-caramel); text-decoration: none; font-weight: 800;">+91 82485 39578</a></p>
+            </div>
+          </div>
+
+          <div class="visit-row">
+            <div class="visit-icon">
+              <svg class="visit-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="visit-text">
+              <h4>Hours & Live Status</h4>
+              <p style="margin-bottom: 0.5rem;">Open Daily: <strong>10:00 AM – 10:00 PM</strong></p>
+              <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+                <span class="status-dot open" id="statusDot"></span>
+                <span id="statusText" style="color: var(--caramel);">OPEN NOW (10 AM – 10 PM)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visit-photo-card">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="Arcadia Katpadi Exterior" class="visit-photo-img">
+          <div class="visit-photo-content">
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--cream); margin-bottom: 0.5rem;">Katpadi, Vellore</h3>
+            <p style="color: var(--light-caramel); margin-bottom: 1.5rem;">Located on Chennai Salai near VIT Campus.</p>
+            <a href="https://maps.google.com/?q=Arcadia+Speciality+Coffee+House+Katpadi+Vellore" target="_blank" rel="noopener noreferrer" class="btn-action btn-caramel">
+              Get Directions ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 14: Chapter 08 — Find Your Cup (Final Photographic CTA) -->
+    <section class="section-cta" id="cta">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80" alt="Final Steaming Coffee Cup" class="cta-bg-img" id="ctaBgImg">
+      <div class="cta-content">
+        <span class="chapter-tag">08 — Welcome</span>
+        <h2 class="cta-heading">Come Find Your Cup.</h2>
+        <p style="color: var(--light-caramel); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; margin-bottom: 2rem;">
+          ARCADIA · SPECIALITY COFFEE HOUSE · KATPADI · VELLORE
+        </p>
+        <a href="https://maps.google.com/?q=Arcadia+Speciality+Coffee+House+Katpadi+Vellore" target="_blank" rel="noopener noreferrer" class="btn-action btn-caramel">
+          Get Directions
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand-wrap">
+      <svg class="arcadia-logo-svg footer-logo" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 8 C 22 8, 12 32, 12 62.5 C 12 93, 22 117, 50 117 C 78 117, 88 93, 88 62.5 C 88 32, 78 8, 50 8 Z" stroke="var(--caramel)" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 12"></path>
+        <ellipse cx="50" cy="34" rx="7.5" ry="11" fill="var(--caramel)"></ellipse>
+        <path d="M 50 25 Q 46 34 50 43" stroke="var(--espresso)" stroke-width="2" fill="none"></path>
+        <path d="M 50 18 L 50 14 M 50 50 L 50 54 M 35 34 L 30 34 M 65 34 L 70 34 M 39 23 L 35 19 M 61 45 L 65 49 M 61 23 L 65 19 M 39 45 L 35 49" stroke="var(--caramel)" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M 14 68 Q 32 56 50 68 Q 68 80 86 66" stroke="var(--caramel)" stroke-width="2.5" fill="none"></path>
+        <path d="M 15 80 Q 38 72 54 84 Q 70 93 85 84" stroke="var(--caramel)" stroke-width="2.2" fill="none"></path>
+        <path d="M 18 92 Q 42 86 58 95 T 82 92" stroke="var(--caramel)" stroke-width="1.8" fill="none"></path>
+        <path d="M 72 82 Q 74 71 76 66" stroke="var(--caramel)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+        <path d="M 76 66 Q 70 62 64 64 M 76 66 Q 78 59 84 61 M 76 66 Q 71 58 66 56 M 76 66 Q 82 64 86 69" stroke="var(--caramel)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+      </svg>
+      <div class="footer-brand-title">Arcadia Speciality Coffee House</div>
+    </div>
+    <p>© 2026 Arcadia Speciality Coffee House. Katpadi, Vellore, Tamil Nadu 632014.</p>
+  </footer>
+
+</body>
+</html>
